@@ -1,5 +1,5 @@
-title: ""
-description: "Mecatrónica y Control Inteligente | Estefania Cruz"
+title: "Control Cinemático ADRC"
+description: "Proyecto Terminal Otoño 2026 | IBERO Ciudad de México"
 
 # GitHub Pages
 remote_theme: just-the-docs/just-the-docs
@@ -8,11 +8,11 @@ plugins:
   - jekyll-remote-theme
   - jekyll-seo-tag
 
-# URL (IMPORTANTE que coincida con tu repo)
+# URL (IMPORTANTE que coincida con tu nuevo repo)
 url: "https://StagedFall846.github.io"
-baseurl: "/portafolio-just-the-docs"
+baseurl: "/NOMBRE-DE-TU-NUEVO-REPO"
 
-# 🌙 MODO OSCURO 
+# Tema visual
 color_scheme: light
 syntax_highlighter: rouge
 
@@ -20,7 +20,7 @@ syntax_highlighter: rouge
 just_the_docs:
   custom_css:
     - "assets/css/custom.css"
-  footer_content: "Estefania Cruz Fragoso"
+  footer_content: "Proyecto Terminal Otoño 2026 · IBERO Ciudad de México"
 
 search_enabled: true
 search:
