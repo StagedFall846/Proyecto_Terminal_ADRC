@@ -1,148 +1,46 @@
 ---
 layout: default
-title: "Aproximación por Rectas Secantes"
-parent: "1.2 Control Convencional e Inteligente"
-grand_parent: "Capítulo 1: Redes Neuronales"
+title: 1.1 Evidencia y Normativa
+parent: 1. Contexto y Problemática
 nav_order: 1
 ---
 
+# 1.1 Evidencia de Colisiones y Realidad en Planta
 
-## Aproximación por Rectas Secantes (MATLAB)
+## Comportamiento ante Impacto: Industrial vs. Cobot
 
-**Proyecto:** Aproximación de una Función No Lineal mediante Segmentos Lineales (Rectas Secantes)
-**Objetivo general:** Aproximar una función no lineal utilizando múltiples rectas secantes en intervalos definidos, evaluando la precisión de la aproximación y su representación gráfica en MATLAB.
+La diferencia crítica al ocurrir una colisión radica en la capacidad de percibir fuerzas externas: mientras un robot industrial tradicional mantiene su consigna de movimiento sin detenerse, un cobot detecta el pico de fuerza y ejecuta un paro seguro.
 
----
-
-## Objetivos de la práctica
-- Implementar una aproximación por tramos de una función no lineal usando rectas.
-- Calcular la ecuación de cada recta secante en distintos intervalos del dominio.
-- Visualizar la comparación entre la función original y su aproximación lineal.
-- Analizar cómo el tamaño y solapamiento de los intervalos afecta la precisión.
-
+* **Pruebas de impacto en robot industrial tradicional:** [Ver video de referencia (TUT Mechanical Engineering)](https://www.youtube.com/watch?v=LzZmPRm4rll)
+* **Pruebas de impacto en robot colaborativo (Cobot Crash Tests):** [Ver canal de referencia (Promation Engineering)](https://www.youtube.com/@PromationInc)
 
 ---
 
-## Descripción del ejercicio
+## Accidentes Documentados por Robots Industriales
 
-En este ejercicio se implementa una técnica de **control convencional** para aproximar la función no lineal:
+Los registros internacionales evidencian el riesgo de operar manipuladores sin sistemas activos de percepción de colisiones:
 
-\[
-y = -2x - x^2
-\]
+* **Corea del Sur (KOSHA, 2009–2019):** 369 accidentes graves acumulados en un periodo de 11 años (192 aplastamientos y 133 colisiones directas).
+* **Estados Unidos (OSHA 2015–2022 / NIOSH 1992–2017):** 54 casos graves y 41 muertes causadas por brazos estacionarios activos sin paro seguro.
+* **México (IMSS / STPS, 2024):** Sin registro oficial segregado para robótica; se contabilizan dentro de las 139,541 lesiones por maquinaria mecánica general.
 
-mediante el uso de **rectas secantes** calculadas por tramos.
+### Adopción Global vs. México (Instalaciones anuales)
 
-El modelo divide el dominio de la función original en **5 intervalos específicos** (algunos con solapamiento) para calcular la ecuación de la recta (y = mx + b) que mejor represente cada segmento:
-
-- **Aproximación Lineal** → Cada tramo se trata como un modelo matemático exacto.  
-- **Cálculo de Pendientes** → Se determinan los valores de \(m\) y \(b\) basándose en los puntos extremos de cada rango.  
-
-La clave del ejercicio es observar cómo, al fragmentar una curva compleja en segmentos lineales más simples, es posible emular su comportamiento sin necesidad de recurrir inicialmente a un modelo de control inteligente.
-
----
-
-### Rangos y Funciones de Aproximación
-
-| Función | Intervalo \([x1, x2]) | Color Asignado |
-| :--- | :--- | :--- |
-| \(f_1\) | \(-10\) a \(-6\) | Verde |
-| \(f_2\) | \(-8\) a \(0\) | Azul |
-| \(f_3\) | \(-4\) a \(2\) | Rojo |
-| \(f_4\) | \(-2\) a \(6\) | Gris |
-| \(f_5\) | \(4\) a \(8\) | Negro |
+| País | Robots industriales instalados al año |
+| :--- | :--- |
+| China | 276,288 |
+| Japón | 46,106 |
+| Estados Unidos | 37,587 |
+| Corea del Sur | 31,444 |
+| Alemania | 28,355 |
+| **México** | **5,832** |
 
 ---
 
-### Proceso de Cálculo y Visualización
+## Realidad en Planta México: Brecha Normativa y Operativa
 
-El algoritmo en MATLAB procesa cada rango definido en la matriz de datos para obtener los puntos exactos sobre la parábola. Posteriormente, genera la visualización comparativa entre:
+Existe una brecha significativa entre los requisitos de la normativa vigente (**NOM-004-STPS-1999**) y la capacidad de supervisión en planta:
 
-- La **función original** (representada en gris de fondo)  
-- Las **5 rectas secantes** resultantes  
-
-Esto permite analizar visualmente el **error de aproximación**, especialmente en las zonas donde los intervalos se solapan.
-
----
-
-## Código
-```matlab
-% ========================================================================
-% Programa: Aproximación por 5 Rectas (Rangos Solapados)
-% Función base: y = -2x - x^2
-% ========================================================================
-
-clear; clc; close all;
-
-% Definimos los datos exactos de la tabla en la imagen
-% Estructura: [x_inicial, x_final, R (Red), G (Green), B (Blue)]
-data = [
-    -10, -6,  0,   0.8, 0;    % f1: Verde
-     -8,  0,  0,   0.4, 1;    % f2: Azul
-     -4,  2,  0.8, 0.2, 0.2;  % f3: Rojo
-     -2,  6,  0.5, 0.5, 0.5;  % f4: Gris
-      4,  8,  0,   0,   0     % f5: Negro
-];
-
-num_funciones = size(data, 1);
-
-fprintf('==========================================================\n');
-fprintf(' CÁLCULO DE LAS 5 RECTAS (y = mx + b)\n');
-fprintf('==========================================================\n');
-
-% Preparamos la figura
-figure('Color', 'w');
-hold on; grid on;
-
-% 1. Graficar la función original (Parábola) de fondo
-x_fino = linspace(-12, 12, 500);
-y_real = -2*x_fino - x_fino.^2;
-plot(x_fino, y_real, 'Color', [0.8 0.8 0.8], 'LineWidth', 3, 'DisplayName', 'Original: -2x - x^2');
-
-% 2. Bucle para calcular y graficar cada una de las 5 funciones
-for i = 1:num_funciones
-    x1 = data(i, 1);
-    x2 = data(i, 2);
-    color_linea = data(i, 3:5);
-    
-    % Calcular y1 y y2 usando la función original
-    y1 = -2*x1 - x1^2;
-    y2 = -2*x2 - x2^2;
-    
-    % Calcular pendiente (m) y ordenada (b)
-    m = (y2 - y1) / (x2 - x1);
-    b = y1 - (m * x1);
-    
-    % Mostrar la ecuación en consola
-    fprintf('f%d -> Rango [%2d, %2d] | Puntos: (%d, %d) a (%d, %d)\n', ...
-            i, x1, x2, x1, y1, x2, y2);
-    
-    % Formato condicional para el signo de b
-    if b >= 0
-        fprintf('      Ecuación: y = %.2fx + %.2f\n', m, b);
-    else
-        fprintf('      Ecuación: y = %.2fx - %.2f\n', m, abs(b));
-    end
-    fprintf('----------------------------------------------------------\n');
-    
-    % Graficar el segmento de recta
-    x_seg = [x1, x2];
-    y_seg = [y1, y2];
-    plot(x_seg, y_seg, 'o-', 'LineWidth', 2, 'Color', color_linea, ...
-        'MarkerFaceColor', color_linea, 'DisplayName', sprintf('f%d', i));
-    
-    % Extender visualmente la recta (punteada) para ver la tangente/secante
-    % x_ext = linspace(x1-1, x2+1, 10);
-    % plot(x_ext, m*x_ext + b, '--', 'Color', color_linea, 'LineWidth', 1);
-end
-
-% Decoración del gráfico
-title('Aproximación por 5 Funciones (Secantes)');
-xlabel('x'); ylabel('y');
-legend('Location', 'South');
-axis([-11 9 -90 10]); % Ajustar zoom
-```
-
-<a href="ejercicio1_aproximacion.m" class="btn" style="text-decoration: none; display: inline-block; background-color: #e1d5e7; color: #6a1b9a; border: 1px solid #9673a6;">
-   Descargar ejercicio1_aproximacion.m
-</a>
+* **Cobertura de inspección:** ~45 mil inspecciones federales al año frente a 5,468,180 unidades económicas/negocios en el país.
+* **Auditoría externa (EMA):** Dictámenes privados contratados únicamente a petición.
+* **Impacto económico por accidente:** **$443,491 MXN** de costo directo promedio por trabajador lesionado, además de multas que oscilan entre **250 y 5,000 UMAS** (LFT Art. 994-V).
