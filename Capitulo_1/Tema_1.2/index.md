@@ -1,24 +1,46 @@
 ---
 layout: default
-title: "1.2 Control Convencional e Inteligente"
-parent: "Capítulo 1: Redes Neuronales"
-has_children: true
-nav_order: 4
+title: 1.1 Evidencia y Normativa
+parent: 1. Contexto y Problemática
+nav_order: 1
 ---
 
-# Control Convencional vs. Control Inteligente
+# 1.1 Evidencia de Colisiones y Realidad en Planta
 
-Esta sección define los criterios de selección entre metodologías clásicas y modernas para el control de plantas físicas, destacando que ninguna reemplaza a la otra, sino que se aplican según el nivel de incertidumbre del sistema.
+## Comportamiento ante Impacto: Industrial vs. Cobot
 
-## Control Convencional (Precisión Analítica)
-* **Cuándo usarlo:** Cuando el sistema es lineal (o linealizable) y se cuenta con un modelo matemático exacto.
-* **Ventaja principal:** Ofrece garantías teóricas de estabilidad matemática (mediante criterios como Lyapunov o Nyquist) y sus parámetros son totalmente interpretables. El controlador PID es su mayor exponente.
+La diferencia crítica al ocurrir una colisión radica en la capacidad de percibir fuerzas externas: mientras un robot industrial tradicional mantiene su consigna de movimiento sin detenerse, un cobot detecta el pico de fuerza y ejecuta un paro seguro[cite: 2, 3, 5, 6].
 
-## Control Inteligente (Adaptabilidad)
-* **Cuándo usarlo:** Cuando el sistema es altamente complejo, no lineal, o presenta ruido e incertidumbre que impiden modelarlo físicamente.
-* **Ventaja principal:** Permite manejar imprecisiones y adaptarse en tiempo real utilizando herramientas como lógica difusa, redes neuronales o algoritmos genéticos a partir de datos experimentales.
+* **Pruebas de impacto en robot industrial tradicional:** [Ver video de referencia (TUT Mechanical Engineering)](https://www.youtube.com/watch?v=LzZmPRm4rll)
+* **Pruebas de impacto en robot colaborativo (Cobot Crash Tests):** [Ver canal de referencia (Promation Engineering)](https://www.youtube.com/@PromationInc)[cite: 5, 6]
 
 ---
 
-> ### 🔍 Punto Crítico de Validación
-> A diferencia del control convencional que se comprueba con ecuaciones, la robustez del control inteligente (caja negra/gris) debe validarse estadísticamente mediante simulaciones masivas y experimentación (ej. Método de Monte Carlo) para garantizar su confiabilidad en la industria.
+## Accidentes Documentados por Robots Industriales
+
+Los registros internacionales evidencian el riesgo de operar manipuladores sin sistemas activos de percepción de colisiones:
+
+* **Corea del Sur (KOSHA, 2009–2019):** 369 accidentes graves acumulados en un periodo de 11 años (192 aplastamientos y 133 colisiones directas).
+* **Estados Unidos (OSHA 2015–2022 / NIOSH 1992–2017):** 54 casos graves y 41 muertes causadas por brazos estacionarios activos sin paro seguro.
+* **México (IMSS / STPS, 2024):** Sin registro oficial segregado para robótica; se contabilizan dentro de las 139,541 lesiones por maquinaria mecánica general[cite: 7].
+
+### Adopción Global vs. México (Instalaciones anuales)
+
+| País | Robots industriales instalados al año |
+| :--- | :--- |
+| China | 276,288 |
+| Japón | 46,106 |
+| Estados Unidos | 37,587 |
+| Corea del Sur | 31,444 |
+| Alemania | 28,355 |
+| **México** | **5,832** |
+
+---
+
+## Realidad en Planta México: Brecha Normativa y Operativa
+
+Existe una brecha significativa entre los requisitos de la normativa vigente (**NOM-004-STPS-1999**) y la capacidad de supervisión en planta:
+
+* **Cobertura de inspección:** ~45 mil inspecciones federales al año frente a 5,468,180 unidades económicas/negocios en el país.
+* **Auditoría externa (EMA):** Dictámenes privados contratados únicamente a petición.
+* **Impacto económico por accidente:** **$443,491 MXN** de costo directo promedio por trabajador lesionado, además de multas que oscilan entre **250 y 5,000 UMAS** (LFT Art. 994-V)[cite: 8].
