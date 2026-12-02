@@ -1,33 +1,33 @@
 ---
 layout: default
-title: "Algoritmo Softmax"
-parent: "Capítulo 4: Algoritmos Evolutivos"
-has_children: true
-nav_order: 3
+title: 4.1 Pruebas y Resultados
+parent: 4. Hardware y Validación
+nav_order: 1
 ---
 
+# 4.1 Validación Experimental y Métricas
 
-# Exploración Softmax (Distribución de Boltzmann)
+## Escenarios de Prueba
 
-Esta sección presenta una alternativa probabilística e inteligente al dilema de exploración-explotación. En lugar de elegir completamente al azar (como en $\epsilon$-greedy) o basarse en la incertidumbre matemática (como en UCB), Softmax convierte los valores de las recompensas en probabilidades proporcionales.
+Para evaluar el desempeño del controlador cinemático ADRC frente a interacciones físicas no previstas, se diseñaron pruebas experimentales en espacio de tarea:
 
-## 1. El Concepto Central (Exploración Dirigida)
-
-A cada acción disponible se le asigna una probabilidad de ser elegida <span class="math">P(A_t = a)</span> en función de su valor estimado actual <span class="math">Q_t(a)</span> mediante una función exponencial:
-
-$$P(A_t = a) = \frac{e^{Q_t(a)/\tau}}{\sum_{b=1}^k e^{Q_t(b)/\tau}}$$
-
-Esto significa que las mejores acciones tienen una alta probabilidad de ser seleccionadas, pero las opciones subóptimas mantienen una probabilidad mayor a 0, garantizando que el agente siga explorando de manera proporcional a qué tan buena parece ser cada opción.
-
-## 2. El Parámetro de Temperatura (<span class="math">\tau</span>)
-
-Es el hiperparámetro que controla el comportamiento del algoritmo, dictando la "suavidad" o "agudeza" de las probabilidades:
-
-* **Temperatura Alta (<span class="math">\tau \to \infty</span>):** Las probabilidades se aplanan y tienden a ser iguales para todas las opciones (<span class="math">1/k</span>). El agente se comporta de forma puramente aleatoria (**Exploración máxima**).
-* **Temperatura Baja (<span class="math">\tau \to 0</span>):** Las pequeñas diferencias en las recompensas se amplifican drásticamente. La probabilidad se concentra casi al 100% en la mejor opción conocida, volviendo al agente "codicioso" (**Explotación máxima**).
+* **Seguimiento nominal sin perturbación:** Evaluación de precisión de trayectoria en el plano $XY$ bajo operación libre.
+* **Interacción entorno-robot (ERI):** Contacto físico controlado contra un obstáculo rígido o semirrígido en la trayectoria del efector final.
+* **Interacción humano-robot (HRI):** Perturbación manual aplicada directamente sobre los eslabones o el efector final durante el movimiento.
 
 ---
 
-> ### ⚖️ Ventajas vs. Desventajas
-> * **Ventaja:** Ofrece una exploración proporcional y toma de decisiones con transiciones muy suaves, siendo mucho más eficiente que la exploración a ciegas ya que no gasta recursos probando opciones marcadamente pésimas con la misma tasa que las prometedoras.
-> * **Desventaja:** Posee un costo computacional más elevado (calcular exponenciales para todas las acciones en cada paso de tiempo consume recursos en hardware embebido) y su éxito depende por completo de que el diseñador ajuste correctamente la dinámica de enfriamiento de la temperatura <span class="math">\tau</span>.
+## Métricas Objetivas de Evaluación
+
+El comportamiento del sistema se cuantifica mediante cuatro indicadores clave:
+
+1. **Error de seguimiento cartesiano ($e = x_d - x$):** Precisión del efector final antes y después de la perturbación.
+2. **Tiempo de detección de colisión:** Latencia desde el instante de impacto hasta que la norma de la perturbación estimada $\|\hat{z}_2\|$ supera el umbral nominal de ruido.
+3. **Tiempo de recuperación y estabilización:** Intervalo requerido para amortiguar el transitorio tras liberar el contacto.
+4. **Consistencia sin sensores externos:** Capacidad de percibir contactos físicos utilizando únicamente la lectura de los encoders articulares.
+
+---
+
+## Evidencia Gráfica y Resultados
+
+*(Espacio reservado para integrar las gráficas exportadas de MATLAB/Simulink correspondientes a: seguimiento de trayectoria $X\text{-}Y$, evolución de la perturbación estimada $\hat{z}_2(t)$ ante impacto y comparación de error con/sin compensación ADRC).*
