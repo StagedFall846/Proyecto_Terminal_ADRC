@@ -1,46 +1,35 @@
 ---
 layout: default
-title: "Capítulo 5: Algoritmos Genéticos y Evolutivos"
-has_children: true
+title: 5. Conclusiones y Referencias
 nav_order: 6
+has_children: true
 ---
 
-# Capítulo 5: Algoritmos Genéticos y Evolutivos
-Este capítulo establece las bases matemáticas y computacionales para resolver problemas complejos de ingeniería donde las ecuaciones tradicionales se quedan cortas, utilizando la evolución biológica como motor de búsqueda.
+# 5. Conclusiones y Referencias
 
-## 1. Fundamentos de Optimización
+## Conclusiones Principales
 
-* **El Objetivo:** Encontrar la mejor solución posible (minimizar o maximizar) dentro de un espacio de búsqueda lleno de restricciones.
-* **La Trampa (Mínimos Locales):** El reto de no quedarse atascado en un "valle falso" y lograr encontrar el verdadero mínimo global.
-* **Multiobjetivo y Pareto:** Qué hacer cuando hay metas en conflicto (ej. minimizar costo pero maximizar velocidad). Se introduce el **Frente de Pareto** (soluciones donde no puedes mejorar algo sin empeorar otra cosa).
-
-## 2. Clasificación y el Teorema "No Free Lunch"
-
-* **Taxonomía de Algoritmos:** Un barrido por los tipos de algoritmos: desde los exactos (matemáticos) hasta los poblacionales (evolutivos).
-* **El Teorema NFL:** La regla de oro que demuestra que ningún algoritmo es mágicamente superior a todos los demás en todos los escenarios. El éxito depende de elegir la herramienta correcta para la topología del problema.
-
-## 3. El Algoritmo Genético Simple (Paso a Paso)
-
-* **El Ciclo de Vida:** Cómo inicializar una población aleatoria, decodificar sus "cromosomas" (binarios o reales) y evaluar su *fitness* (aptitud).
-* **Selección:** Métodos como la Ruleta o el Torneo para decidir qué soluciones "sobreviven" para reproducirse.
-* **Operadores y Balance:** El uso de la Cruza para explotar las buenas soluciones y la Mutación para explorar el mapa.
-
-## 4. Programación Genética (Evolucionando Código)
-
-En lugar de optimizar números, aquí se evolucionan funciones, ecuaciones o programas enteros (representados como árboles de sintaxis).
-
-* **Problemas técnicos a evitar:**
-  * ***Bloating*:** Cuando las ecuaciones crecen descontroladamente sin mejorar el resultado.
-  * **Intrones:** Código muerto o inútil que se arrastra a lo largo de la evolución.
-
-## 5. Aplicaciones Reales en Control
-
-Cómo se aterriza todo esto en ingeniería mecatrónica: sintonización automática de ganancias PID, calibración de controladores difusos, identificación de plantas físicas (descubrir su modelo matemático) y planificación inteligente de rutas para robots autónomos.
+* **Viabilidad en arquitecturas cerradas:** El control cinemático basado en ADRC permite dotar a manipuladores industriales convencionales de percepción ante colisiones operando exclusivamente sobre consignas de velocidad externa, sin intervenir lazos internos de corriente o torque.
+* **Eliminación de sensores adicionales:** El Observador de Estado Extendido (ESO) estima en tiempo real las perturbaciones externas causadas por contactos físicos utilizando únicamente la retroalimentación de los encoders articulares.
+* **Alternativa económica frente a cobots:** La estrategia propuesta reduce la brecha de costo y complejidad frente a celdas robotizadas tradicionales con barreras físicas perimetrales o robots colaborativos comerciales, alineándose con los principios de seguridad centrada en el ser humano de la Industria 5.0.
+* **Validación experimental:** La implementación en tiempo real sobre el prototipo planar de 2 GDL (MATLAB/Simulink, NI SCB-68A y Quanser VoltPAQ-X2) demuestra detección oportuna de impactos y recuperación estable de la trayectoria.
 
 ---
 
-> ### 💻 6. Laboratorio en MATLAB (Comparativa de Búsqueda)
-> La unidad cierra comprobando la teoría con código real, resolviendo una misma función polinomial con tres enfoques distintos:
-> * **Diferenciación Exacta:** Usando cálculo diferencial y raíces matemáticas.
-> * ***Hill Climbing* (Búsqueda Local):** Rápida y eficiente para refinar, pero inútil si cae en un óptimo local.
-> * ***Random Search* (Búsqueda Global):** Inmune a los óptimos locales, pero torpe para hacer ajustes finos de precisión.
+## Trabajo Futuro
+
+* **Escalamiento a manipuladores industriales de 6 GDL:** Extender la formulación cinemática y el observador ESO a brazos antropomórficos comerciales mediante sus interfaces externas de movimiento en tiempo real.
+* **Estrategias de reacción poscolisión:** Integrar rutinas de retroceso suave o modo de complacencia activa una vez que la norma de la perturbación estimada $\|\hat{z}_2\|$ supera el umbral de seguridad.
+* **Evaluación bajo criterios ISO/TS 15066:** Medir fuerzas y presiones de contacto con celdas de carga calibradas para certificar el cumplimiento de límites biomecánicos en interacción humano-robot (HRI).
+
+---
+
+## Referencias Bibliográficas
+
+1. **Han, J.** (2009). *From PID to Active Disturbance Rejection Control*. IEEE Transactions on Industrial Electronics, 56(3), 900–906.
+2. **Gao, Z.** (2003). *Scaling and Bandwidth-Parameterization Based Controller Tuning*. Proceedings of the American Control Conference (ACC), 4989–4996.
+3. **International Organization for Standardization (ISO).** (2011). *ISO 10218-1/2: Robots and robotic devices — Safety requirements for industrial robots*.
+4. **International Organization for Standardization (ISO).** (2016). *ISO/TS 15066: Robots and robotic devices — Collaborative robots*.
+5. **International Federation of Robotics (IFR).** (2024). *World Robotics Report: Industrial Robots*.
+6. **Secretaría del Trabajo y Previsión Social (STPS).** (1999). *NOM-004-STPS-1999: Sistemas de protección y dispositivos de seguridad en la maquinaria y equipo que se utilice en los centros de trabajo*.
+7. **Rodríguez Calixto, M. A., Cruz Fragoso, E., Caballero Mora, J. A., Ramírez Neria, M., & Portillo Vélez, R. de J.** (2026). *Kinematic ADRC-Based Control Strategy for Safe Human-Robot and Environment-Robot Interaction*. IEEE Xplore (Document 11793518).
