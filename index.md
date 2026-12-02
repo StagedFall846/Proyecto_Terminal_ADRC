@@ -10,7 +10,7 @@ description: "Evaluación de un sistema de control para robots manipuladores ind
 **Proyecto Terminal · Otoño 2026**  
 **Universidad Iberoamericana Ciudad de México (IBERO CDMX)**
 
-* **Autores:** Marco Alfonso Rodríguez Calixto, Estefanía Cruz Fragoso, Julio Antonio Caballero Mora, Mario Ramírez Neria, Rogelio de Jesús Portillo Vélez.
+* **Autores:** Marco Alfonso Rodríguez Calixto, Estefanía Cruz Fragoso, Julio Antonio Caballero Mora, Mario Ramírez Neria, Rogelio de Jesís Portillo Vélez.
 
 ---
 
