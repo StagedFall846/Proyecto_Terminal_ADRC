@@ -1,35 +1,36 @@
 ---
 layout: default
-title: "Capítulo 2: Sistemas Difusos"
+title: 2. Marco y Metodología
 nav_order: 3
 has_children: true
 ---
 
-# Capitulo 2: Introducción a los Sistemas Difusos
+# 2. Marco Teórico y Metodología
 
-Este capítulo introduce la lógica difusa como una alternativa a la lógica booleana tradicional, permitiendo modelar matemáticamente la incertidumbre y el razonamiento humano para controlar sistemas complejos que no cuentan con un modelo analítico exacto.
+## Alcances del Proyecto (Otoño 2026)
 
-## 1. Fundamentos de la Lógica Difusa
+El desarrollo experimental del proyecto se estructura en tres etapas secuenciales:
 
-* **Pertenencia Continua:** A diferencia de los estados rígidos (0 y 1), la lógica difusa utiliza grados de pertenencia en el intervalo <span class="math">[0, 1]</span> para representar conceptos imprecisos (ej. "mucho", "regular").
-* **Funciones de Membresía:** Son las gráficas (triangulares, trapezoidales, gaussianas, etc.) que traducen un valor físico real en un grado de pertenencia lingüística.
-
-## 2. Arquitectura del Motor de Inferencia
-
-El "cerebro" del sistema opera evaluando reglas cualitativas del tipo *If-Then* ("Si antecedente, entonces consecuente") a través de cuatro etapas clave:
-
-1. **Fuzzificación:** Convierte las lecturas exactas de los sensores (*crisp inputs*) en valores difusos.
-2. **Evaluación de Reglas:** Aplica operadores lógicos (*AND* con el Mínimo, *OR* con el Máximo) para procesar el conocimiento heurístico.
-3. **Agregación:** Combina los resultados de todas las reglas activadas en una única forma geométrica.
-4. **Defuzzificación:** Traduce el área difusa resultante de vuelta a un valor físico exacto (*crisp output*) utilizable por los actuadores, siendo el método del Centro de Área (COA) el más estándar.
-
-## 3. Tipos de Inferencia y Control Difuso
-
-* **Mamdani vs. Takagi-Sugeno:** Mientras Mamdani entrega salidas puramente lingüísticas e intuitivas, Takagi-Sugeno entrega funciones matemáticas lineales (<span class="math">y = ax + b</span>), facilitando la optimización computacional.
-* **Aplicación en Control:** El control difuso es ideal para procesos altamente no lineales. Los controladores pueden ser directos (sustituyendo a un PID clásico) o adaptativos (ajustando sus propios parámetros en tiempo real).
+1. **Etapa 01 – Formular:** Definir y estructurar matemáticamente la estrategia de control y estimación de perturbaciones para la interacción segura humano-robot y ambiente-robot, estableciendo sus bases antes de validarla en simulación y hardware.
+2. **Etapa 02 – Implementar:** Integrar la ley de control en un manipulador planar de 2 grados de libertad verificando la comunicación en tiempo real, el muestreo y la ejecución segura de comandos.
+3. **Etapa 03 – Demostrar:** Evaluar el desempeño mediante métricas objetivas como error de seguimiento, tiempo de respuesta y precisión de estimación.
 
 ---
 
-> ### ⚠️ Limitaciones Importantes
-> * **Dependencia Experta:** El sistema es tan bueno como las reglas heurísticas que lo definen.
-> * **Explosión Combinatoria:** A medida que se agregan más variables de entrada, el número de reglas se multiplica exponencialmente, lo que satura el diseño manual y sobrecarga el tiempo de procesamiento del hardware.
+## Metodología de Investigación
+
+El trabajo se desarrolla a través de cuatro fases metodológicas:
+
+1. **Identificación:**
+   * Identificar estrategias de control de seguridad para interacción humano-robot (HRI) y ambiente-robot (ERI).
+   * Analizar respuesta, requisitos de hardware y compatibilidad con controladores cerrados para compararlos.
+2. **Formulación:**
+   * Formulación del modelo cinemático del manipulador.
+   * Formulación de estrategia de control cinemática perceptiva a perturbaciones.
+   * Simulación de la ley de control.
+3. **Integración:**
+   * Construcción de un robot manipulador de 2 GDL como plataforma experimental funcional.
+   * Integrar la ley de control propuesta al robot manipulador.
+4. **Validación:**
+   * Implementación y validación de la ley de control sobre la plataforma experimental.
+   * Medición y análisis de los tiempos de respuesta, estimación y cancelación de perturbaciones.
