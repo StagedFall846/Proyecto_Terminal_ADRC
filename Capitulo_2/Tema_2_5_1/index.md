@@ -1,20 +1,31 @@
 ---
 layout: default
-title: "Controladores Difusos Directos (Sección 2.5.1)"
-parent: "Capítulo 2: Sistemas Difusos"
-has_children: true
-nav_order: 5
+title: 2.1 Estrategias de Seguridad
+parent: 2. Marco y Metodología
+nav_order: 1
 ---
 
-# 2.5.1 Controladores Difusos Directos (La alternativa heurística al PID)
+# 2.1 Fundamentos y Estrategias de Seguridad
 
-Esta variante representa la sustitución directa de los métodos clásicos por el razonamiento heurístico dentro del lazo de retroalimentación.
+## Ejes del Marco Teórico
 
-* **Concepto Central:** Son controladores que operan directamente sobre la planta física sin requerir, en absoluto, de ecuaciones diferenciales o de un modelo matemático exacto del sistema.
-* **Variables de Operación:** Mientras un controlador clásico (como el PID) multiplica el error por ganancias predefinidas (<span class="math">K_p, K_i, K_d</span>), el controlador difuso típicamente evalúa el Error actual (<span class="math">e</span>) y la Variación/Derivada del error (<span class="math">\Delta e</span>) para determinar su salida.
-* **Toma de Decisiones:** La acción de control se genera a través de una matriz de reglas lingüísticas creadas por un experto (ej. *“Si el error es positivo alto y la variación del error es nula, entonces aplicar una fuerza de corrección máxima”*).
+El sustento teórico del proyecto abarca cuatro áreas fundamentales:
+
+* **Seguridad funcional y normativa (ISO 10218 / ISO/TS 15066):** Aislamiento físico frente a modos colaborativos e interacción segura humano-robot (HRI) y ambiente-robot (ERI).
+* **Control seguro basado en interacción:** Impedancia, admitancia, Limitación de Potencia y Fuerza (PFL), Separación por Velocidad y Distancia (SSM) y modulación del comportamiento mecánico ante contacto.
+* **Arquitecturas cerradas en controladores comerciales:** Restricción de acceso a lazos internos de par/corriente y limitación a interfaces de control cinemático externo.
+* **Estimación de perturbaciones sin sensores adicionales:** Observadores de estado extendido (ESO) para inferir fuerzas externas y dinámicas no modeladas en tiempo real.
 
 ---
 
-> ### 🚀 Ventaja Competitiva
-> Son excepcionalmente robustos y se han convertido en la solución industrial preferida para lidiar con plantas que presentan fricción extrema, histéresis o comportamientos altamente no lineales donde el ajuste de un PID tradicional resultaría inestable o deficiente.
+## Comparativa de Estrategias de Seguridad
+
+Al evaluar las arquitecturas existentes frente a la restricción de los controladores industriales comerciales (sin acceso a torque ni sensores externos adicionales), se observa la ventaja del enfoque propuesto:
+
+| Estrategia | Requisitos de Hardware | Requisitos y Limitaciones de Control |
+| :--- | :--- | :--- |
+| **Impedancia / Admitancia** | Sensores F/T en muñeca o torque articular | Exige parámetros de bajo nivel e incertidumbre de dinámica externa para modelado dinámico. |
+| **PFL (ISO/TS 15066)** | Sensores integrados de fábrica | Control de límite de velocidad y potencia enfocado exclusivamente a cobots. |
+| **SSM (Proximidad)** | Cámaras 3D / Escáneres láser externos | Control mediante entradas digitales externas de paro o reducción de velocidad. |
+| **ADRC Tradicional** | Sin sensores de fuerza adicionales | Elimina la necesidad de modelado dinámico, pero requiere acceso a parámetros de bajo nivel (torque/corriente). |
+| **ADRC Cinemático (Propuesta)** | **Sin sensores adicionales (solo encoders)** | **Opera directamente sobre la consigna cinemática externa sin modificar la arquitectura interna del controlador.** |
