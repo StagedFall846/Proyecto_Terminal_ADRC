@@ -10,7 +10,7 @@ plugins:
 
 # URL (IMPORTANTE que coincida con tu nuevo repo)
 url: "https://StagedFall846.github.io"
-baseurl: "/NOMBRE-DE-TU-NUEVO-REPO"
+baseurl: "/Proyecto_Terminal_ADRC"
 
 # Tema visual
 color_scheme: light
