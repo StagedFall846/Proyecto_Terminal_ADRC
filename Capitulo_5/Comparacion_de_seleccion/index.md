@@ -1,32 +1,30 @@
 ---
 layout: default
-title: "Proceso de Selección"
-parent: "Capítulo 5: Algoritmos Genéticos y Evolutivos"
+title: 5.1 Presentación y Publicación IEEE
+parent: 5. Conclusiones y Referencias
+nav_order: 1
 has_children: true
-nav_order: 2
 ---
 
-# El Proceso de Selección
+# 5.1 Presentación del Proyecto y Publicación en IEEE Xplore
 
-Esta sección detalla cómo el algoritmo decide qué individuos de la población actual tienen el "derecho" a reproducirse y pasar su material genético a la siguiente generación, basándose en la premisa de la supervivencia del más apto.
+## Publicación Científica (IEEE Xplore)
 
-## 1. Preparación y Evaluación Matemática
+Los resultados, el desarrollo matemático y la validación experimental de este trabajo se encuentran publicados en **IEEE Xplore**:
 
-Antes de elegir, el sistema debe estandarizar y calificar a todos los individuos:
-
-* **Decodificación:** Traduce el "genotipo" (ej. una cadena binaria) a un valor numérico real o "fenotipo" (su valor decimal) para poder operarlo.
-* **Función de Aptitud (*Fitness*):** Se calcula la probabilidad de selección <span class="math">P_i</span> de cada individuo dividiendo su valor decodificado <span class="math">f(i)</span> entre el promedio de adaptación de toda la población <span class="math">\bar{f}</span>.
-* **Acumulación:** Se genera una probabilidad acumulada <span class="math">q_i</span> (donde la suma total siempre da 1) para mapear a los individuos en un rango de selección.
-
-## 2. Algoritmos de Selección (¿Quién sobrevive?)
-
-Una vez calculadas las probabilidades, se aplican distintos métodos para extraer a los ganadores:
-
-* **Selección por Ruleta:** Imagina una ruleta de casino donde el tamaño de la "rebanada" de cada individuo es proporcional a su aptitud <span class="math">q_i</span>. Se generan números aleatorios para "girar" la ruleta múltiples veces. Los individuos más aptos tienen rebanadas más grandes, pero la suerte sigue jugando un factor.
-* **Muestreo Estocástico Universal (SUS):** Es una versión corregida de la ruleta. En lugar de girar la ruleta múltiples veces al azar, genera un único número aleatorio inicial y distribuye el resto de los punteros de selección de forma matemáticamente equidistante. Esto garantiza una representación mucho más justa de la población y evita que la pura suerte elimine buenos candidatos.
-* **Selección por Torneo:** En lugar de evaluar a todos globalmente, toma "mini-muestras" aleatorias de la población y simplemente elige al mejor individuo de ese pequeño grupo. Es computacionalmente muy rápido y permite controlar qué tan agresiva es la selección ajustando el tamaño del torneo.
+* **Enlace directo al artículo (Documento 11793518):** [Consultar publicación en IEEE Xplore](https://ieeexplore.ieee.org/document/11793518){:target="_blank"}
 
 ---
 
-> ### 🧩 Muestreo por Restos
-> Es un método híbrido. Toma de forma determinista y directa a los mejores individuos absolutos para asegurar su supervivencia, y luego "rellena" los espacios restantes de la nueva generación utilizando métodos probabilísticos como la ruleta o el torneo.
+## Presentación Ejecutiva del Proyecto Terminal
+
+Explora las 40 diapositivas del proyecto directamente desde esta ventana:
+
+<div style="position: relative; width: 100%; height: 0; padding-top: 56.2500%;
+ padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1.6em; margin-bottom: 0.9em; overflow: hidden;
+ border-radius: 8px; will-change: transform;">
+  <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;"
+    src="https://www.canva.com/design/DAHaKkC_HY8/Ztl8pyxAXyYkac7EFg8d9g/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
+  </iframe>
+</div>
+<a href="https://www.canva.com/design/DAHaKkC_HY8/Ztl8pyxAXyYkac7EFg8d9g/view?utm_content=DAHaKkC_HY8&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener">Abrir presentación en pantalla completa (Canva)</a>
