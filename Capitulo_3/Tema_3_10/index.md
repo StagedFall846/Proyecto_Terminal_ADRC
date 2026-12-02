@@ -1,25 +1,55 @@
 ---
 layout: default
-title: "3.10 Implementación en MATLAB"
-parent: "Capítulo 3: Redes Neuronales Artificiales (ANN)"
-has_children: true
-nav_order: 10
+title: 3.1 Observador ESO y Ley de Control
+parent: 3. Formulación ADRC
+nav_order: 1
 ---
 
-# Interfaces Gráficas de Usuario (GUIs) en MATLAB
+# 3.1 Observador de Estado Extendido (ESO) y Ley de Control
 
-Esta sección describe las herramientas visuales integradas en MATLAB que permiten automatizar y simplificar el flujo de trabajo completo de una red neuronal, desde la carga de datos hasta la generación de código.
+## Modelo Perturbado en el Espacio de Tarea
 
-## 1. El Entorno Gráfico (`nnstart`)
-Es el centro de control o menú principal de las GUIs de redes neuronales. Al ejecutar este comando, MATLAB abre una ventana interactiva que guía al usuario en la selección de la tarea específica que desea realizar, eliminando la necesidad de estructurar scripts complejos desde cero para las pruebas iniciales.
+En un controlador industrial de arquitectura cerrada, las desviaciones causadas por el lazo interno no modelado, fricciones o contactos físicos externos se agrupan en un término de perturbación total $f(t) \in \mathbb{R}^2$:
 
-## 2. Aplicaciones Especializadas (Wizards)
-Dependiendo del tipo de problema de ingeniería, el entorno de `nnstart` permite abrir asistentes visuales dedicados que gestionan de forma intuitiva el flujo de diseño:
+$$
+\dot{x} = u + f(t)
+$$
 
-* **`nftool` (Neural Network Fitting Tool):** Diseñada específicamente para problemas de aproximación de funciones y modelado de sistemas. Es la herramienta ideal para la identificación de plantas físicas, ya que guía paso a paso en la selección de entradas, objetivos (*targets*), división de datos y entrenamiento.
-* **Asistentes Complementarios:** El entorno también incluye módulos para el reconocimiento de patrones y clasificación (`nprtool`), modelado de series temporales dinámicas (`ntstool`), y mapas autoorganizados para *clustering* (`nctool`).
+donde $x$ es la posición cartesiana medida a partir de los encoders articulares y $u$ es la entrada de control cinemático enviada al robot.
 
 ---
 
-> ### 📈 Ventajas del Uso de GUIs en la Ingeniería
-> Permiten evaluar de forma rápida y visual el desempeño de la red mediante el despliegue automático de gráficas de error, histogramas y diagramas de regresión. Una vez obtenido el modelo óptimo que cumpla con los criterios de diseño, la interfaz permite exportar automáticamente los scripts de MATLAB o generar los bloques de Simulink con un solo clic, acelerando drásticamente la transición del análisis conceptual al lazo de control real.
+## Diseño del Observador de Estado Extendido (ESO)
+
+Al definir la perturbación agrupada como un estado extendido $z_2 = f(t)$ (con $z_1 = x$ y asumiendo $\dot{f}(t) = h(t)$ acotada), se construye un observador lineal de Luenberger extendido:
+
+$$
+\begin{aligned}
+\dot{\hat{z}}_1 &= \hat{z}_2 + u + \beta_1 (x - \hat{z}_1) \\
+\dot{\hat{z}}_2 &= \beta_2 (x - \hat{z}_1)
+\end{aligned}
+$$
+
+Las ganancias del observador se parametrizan en función de su ancho de banda $\omega_o > 0$:
+
+$$
+\beta_1 = 2\omega_o, \qquad \beta_2 = \omega_o^2
+$$
+
+---
+
+## Ley de Control Cinemático ADRC
+
+Con la estimación en tiempo real de la perturbación $\hat{z}_2 = \hat{f}(t)$, la ley de control compensa el efecto de la colisión o incertidumbre y regula el error de seguimiento $e = x_d - x$:
+
+$$
+u = \dot{x}_d + K_p (x_d - x) - \hat{z}_2
+$$
+
+Al sustituir $u$ en la planta perturbada se obtiene una dinámica de error desacoplada y asintóticamente estable:
+
+$$
+\dot{e} + K_p e = f(t) - \hat{f}(t) \approx 0
+$$
+
+Adicionalmente, la magnitud de la perturbación estimada $\|\hat{z}_2\|$ funciona como indicador directo de contacto físico sin necesidad de sensores de fuerza o torque adicionales.
