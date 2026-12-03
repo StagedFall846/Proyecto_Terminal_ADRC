@@ -28,6 +28,3 @@ El comportamiento del sistema se cuantifica mediante cuatro indicadores clave:
 
 ---
 
-## Evidencia Gráfica y Resultados
-
-*(Espacio reservado para integrar las gráficas exportadas de MATLAB/Simulink correspondientes a: seguimiento de trayectoria $X\text{-}Y$, evolución de la perturbación estimada $\hat{z}_2(t)$ ante impacto y comparación de error con/sin compensación ADRC).*
